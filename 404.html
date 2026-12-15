@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- ═══════════════════════════════════════════════════
+       404: served by the host for any missing URL, at any depth, so every path here is root-absolute ("/…").
+       Self-contained on purpose (no shared blocks: their relative paths would break below the root), so it repeats
+       the few tokens it needs from index.html's css-base: keep them in step. Not indexed and not in the sitemap.
+       One file for both languages: an address under /ar/ shows the Arabic page (the data-ar attributes, swapped by
+       the script at the end); without JS it stays English.
+       The design ("Clean premium", 2026-12-16): a hero like every page's, on the pearl wash with the flame contours,
+       the title and description at the sections' sizes and spacing, the site's pill button, the navbar's language
+       menu and the main sections as numbered pills.
+  ═══════════════════════════════════════════════════ -->
+    <title>Page not found | ASL Gulf</title>
+    <meta name="description" content="This page does not exist. Find ASL Gulf's fire, life safety, security, ELV and audiovisual solutions from the home page.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="google" content="notranslate">
+    <meta name="theme-color" content="#f6f6f7">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/images/icons/emblem.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/icons/favicon-48.png">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <script>
+        // Before the first paint: an address under /ar/ gets the Arabic direction and font sizes
+        document.documentElement.classList.add('js');
+        if (/^\/ar(\/|$)/.test(location.pathname)) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    </script>
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        /* Fonts as in index.html (SHARED:fonts) and i18n/ar-fonts.html; IBM Plex Sans Arabic is fetched only where Arabic letters show */
+        @font-face { font-family: 'Hanken Grotesk'; src: url(/fonts/hanken-grotesk-latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+        @font-face { font-family: 'IBM Plex Sans Arabic'; src: url(/fonts/ibm-plex-sans-arabic-400.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+        @font-face { font-family: 'IBM Plex Sans Arabic'; src: url(/fonts/ibm-plex-sans-arabic-500.woff2) format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+
+        /* Tokens, as in index.html's css-base */
+        :root {
+            --color-bg: #ffffff;
+            --color-bg-2: #f6f6f7;
+            --color-paper: #ffffff;
+            --color-ink: #1c1c1a;
+            --color-text: #3f3f38;
+            --color-muted: #6f605f;
+            --color-line: #ececee;
+            --color-line-2: #dcdce1;
+            --color-draft: #c2c2c8;
+            --color-brand: #c7161f;
+            --color-brand-2: #a8121a;
+            --color-brand-3: #d81b1a;
+            --color-brand-wash: #fdeeee;
+            --grad-brand: linear-gradient(135deg, var(--color-brand-3), var(--color-brand) 55%, var(--color-brand-2));
+            --font-latin: 'Hanken Grotesk';
+            --font-arabic: 'IBM Plex Sans Arabic';
+            --font-body: var(--font-latin), var(--font-arabic), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            --fw-body: 400;
+            --fw-display: 500;
+            --radius-sm: 10px;
+            --radius-full: 999px;
+            --shadow-sm: 0 1px 2px rgba(22, 22, 30, .06), 0 1px 1px rgba(22, 22, 30, .03);
+            --shadow-md: 0 1px 2px rgba(22, 22, 30, .04), 0 14px 32px -14px rgba(22, 22, 30, .16);
+            --shadow-brand: 0 1px 2px rgba(168, 18, 26, .25), 0 12px 26px -12px rgba(199, 22, 31, .6);
+            --ease-out: cubic-bezier(.16, 1, .3, 1);
+            --gutter: clamp(1.1rem, .5rem + 2.6vw, 2.75rem);
+            --fs-2xl: clamp(2.1rem, 1.4rem + 2.4vw, 3.25rem);     /* section titles */
+            --fs-lead: clamp(1.0625rem, 1rem + .25vw, 1.125rem);  /* section descriptions */
+            --gap-title: 1.5rem;                                   /* eyebrow → title → description */
+            --gap-section: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);    /* a section head → its content */
+            --radius-md: 16px;
+            --shadow-lg: 0 2px 6px rgba(22, 22, 30, .04), 0 32px 64px -24px rgba(22, 22, 30, .24);
+            --dir: 1;
+        }
+
+        [dir="rtl"] { --dir: -1; }
+
+        html[lang="ar"] { --fs-2xl: clamp(1.85rem, 1.3rem + 2vw, 2.85rem); }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            background: linear-gradient(to bottom, var(--color-bg-2), var(--color-bg) 85%) fixed;
+            color: var(--color-text);
+            font-family: var(--font-body);
+            font-weight: var(--fw-body);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100dvh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* the flame contours, as behind every hero: anchored at the end side, mirrored in Arabic, drifting slowly */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -48px;
+            z-index: -1;
+            background: url(/images/hero-contours.svg) 100% 100% / cover no-repeat;
+            -webkit-mask-image: radial-gradient(75% 100% at 84% 70%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(75% 100% at 84% 70%, #000 30%, transparent 75%);
+            pointer-events: none;
+        }
+
+        [dir="rtl"] body::before { scale: -1 1; }
+
+        a { color: inherit; text-decoration: none; }
+
+        h1, p, ul { margin: 0; }
+
+        :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+        .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: var(--gutter); }
+
+        .label { font-size: .72rem; font-weight: 500; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--color-muted); }
+
+        .label b { font-weight: 500; color: var(--color-brand); }
+
+        /* Top: the logo and the other language */
+        .nf-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+
+        .nf-logo { display: block; width: auto; height: 34px; }
+
+        /* The language menu, as the navbar's: a globe, the current language and a caret; the list drops down */
+        .lang-menu { position: relative; }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding-inline: .5rem;
+            border: 0;
+            background: none;
+            font: inherit;
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--color-ink);
+            cursor: pointer;
+        }
+
+        .lang-switch svg { width: 18px; height: 18px; }
+
+        .lang-switch .lang-caret { width: 14px; height: 14px; color: var(--color-muted); transition: transform .2s; }
+
+        .lang-menu.is-open .lang-caret { transform: rotate(180deg); }
+
+        .lang-list {
+            position: absolute;
+            top: calc(100% + .5rem);
+            inset-inline-end: 0;
+            z-index: 1;
+            min-width: 180px;
+            margin: 0;
+            padding: .25rem;
+            border: 1px solid var(--color-line);
+            border-radius: var(--radius-md);
+            background: var(--color-paper);
+            box-shadow: var(--shadow-lg);
+            list-style: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity .2s, transform .2s, visibility 0s .2s;
+        }
+
+        .lang-menu.is-open .lang-list,
+        html:not(.js) .lang-menu:focus-within .lang-list { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+        .lang-opt { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 10px 12px; border-radius: var(--radius-sm); font-size: .875rem; color: var(--color-ink); }
+
+        .lang-opt:hover { background: var(--color-bg-2); }
+
+        .lang-check { width: 16px; height: 16px; opacity: 0; color: var(--color-brand); }
+
+        .lang-opt[aria-current="page"] .lang-check { opacity: 1; }
+
+        /* The message */
+        .nf { display: grid; align-content: center; justify-items: start; gap: var(--gap-title); padding-block: clamp(2rem, 1rem + 4vw, 4.5rem); }
+
+        .nf-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .4rem .9rem;
+            border: 1px solid var(--color-line);
+            border-radius: var(--radius-full);
+            background: var(--color-paper);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nf-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-brand); box-shadow: 0 0 0 3px var(--color-brand-wash); }
+
+        /* the title and description as every section's head (.section-title, .section-lead) */
+        h1 { max-width: 14em; font-size: var(--fs-2xl); font-weight: var(--fw-display); line-height: 1.08; letter-spacing: -.03em; color: var(--color-ink); text-wrap: balance; }
+
+        .nf-lead { max-width: 46ch; font-size: var(--fs-lead); color: var(--color-text); }
+
+        .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        /* the site's pill button (.btn-primary), with its arrow in a white circle */
+        .nf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .75rem;
+            min-height: 3rem;
+            padding-block: .375rem;
+            padding-inline: 1.5rem .375rem;
+            border-radius: var(--radius-full);
+            background: var(--grad-brand);
+            box-shadow: var(--shadow-brand);
+            font-size: .9375rem;
+            font-weight: 500;
+            line-height: 1.2;
+            color: #fff;
+            transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+        }
+
+        .nf-btn:hover { transform: translateY(-1px); box-shadow: 0 1px 2px rgba(168, 18, 26, .25), 0 18px 32px -12px rgba(199, 22, 31, .7); }
+
+        .nf-btn svg { box-sizing: content-box; width: 1rem; height: 1rem; padding: .5rem; border-radius: var(--radius-full); background: var(--color-paper); color: var(--color-brand); }
+
+        [dir="rtl"] .nf-btn svg { scale: -1 1; }
+
+        /* The main sections, as numbered pills (the site's "On this page") */
+        .nf-sections { margin-top: calc(var(--gap-section) - var(--gap-title)); padding-top: var(--gap-title); border-top: 1px solid var(--color-line-2); }
+
+        .nf-links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; counter-reset: nf; }
+
+        .nf-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .45rem .95rem;
+            border: 1px solid var(--color-line-2);
+            border-radius: var(--radius-full);
+            background: var(--color-paper);
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--color-ink);
+            transition: border-color .2s, box-shadow .45s var(--ease-out), color .2s;
+        }
+
+        .nf-links a::before { content: counter(nf, decimal-leading-zero); counter-increment: nf; font-size: .72rem; color: var(--color-brand); }
+
+        .nf-links a:hover { border-color: var(--color-brand); box-shadow: var(--shadow-sm); color: var(--color-brand); }
+
+        .nf-foot { padding-block: 22px; }
+
+        /* Arabic, as in css-rtl: no tracking, taller lines, a step larger at the smallest size */
+        html[lang="ar"] { line-height: 1.85; }
+
+        html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; }
+
+        html[lang="ar"] h1 { line-height: 1.32; }
+
+        html[lang="ar"] body { line-height: 1.75; }
+
+        html[lang="ar"] .label { font-size: .8125rem; }
+
+        @media (max-width: 575.98px) {
+            .nf-actions { justify-self: stretch; }
+
+            .nf-btn { width: 100%; justify-content: space-between; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .nf > * { animation: rise .9s var(--ease-out) backwards; }
+
+            .nf > :nth-child(2) { animation-delay: .06s; }
+
+            .nf > :nth-child(3) { animation-delay: .12s; }
+
+            .nf > :nth-child(n+4) { animation-delay: .18s; }
+
+            body::before { animation: drift 40s ease-in-out infinite alternate; }
+
+            @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+            @keyframes drift { to { translate: calc(-32px * var(--dir)) -20px; } }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="wrap nf-top">
+        <a href="/" data-ar-href="/ar/"><img class="nf-logo" src="/images/logo.svg" alt="ASL Gulf" width="131" height="34"></a>
+        <div class="lang-menu">
+            <button class="lang-switch" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg><span class="lang-label">English</span><svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+            <ul class="lang-list" id="langList">
+                <li><a class="lang-opt" href="/" aria-current="page" hreflang="en" lang="en">English<svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></a></li>
+                <li><a class="lang-opt" href="/ar/" hreflang="ar" lang="ar">العربية<svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></a></li>
+            </ul>
+        </div>
+    </header>
+    <main class="wrap nf">
+        <p class="label nf-eyebrow"><b>ERR</b> · 404</p>
+        <h1 data-ar="تعذّر العثور على هذه الصفحة">This page could not be found</h1>
+        <p class="nf-lead" data-ar="قد يكون الرابط قديمًا أو مكتوبًا بشكل غير صحيح. حلولنا على بُعد نقرة واحدة.">The link may be old or mistyped. Our solutions are one click away.</p>
+        <div class="nf-actions">
+            <a class="nf-btn" href="/" data-ar-href="/ar/"><span data-ar="العودة إلى الرئيسية">Back to home</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
+        <nav class="nf-sections" aria-label="Main sections" data-ar-label="الأقسام الرئيسية">
+            <ul class="nf-links">
+                <li><a href="/solutions/" data-ar-href="/ar/solutions/" data-ar="الحلول">Solutions</a></li>
+                <li><a href="/partners/" data-ar-href="/ar/partners/" data-ar="الشركاء">Partners</a></li>
+                <li><a href="/industries/" data-ar-href="/ar/industries/" data-ar="القطاعات">Industries</a></li>
+                <li><a href="/about/" data-ar-href="/ar/about/" data-ar="من نحن">About</a></li>
+                <li><a href="/faq/" data-ar-href="/ar/faq/" data-ar="الأسئلة الشائعة">FAQ</a></li>
+                <li><a href="/contact/" data-ar-href="/ar/contact/" data-ar="تواصل معنا">Contact</a></li>
+            </ul>
+        </nav>
+    </main>
+    <footer class="wrap nf-foot">
+        <p class="label" data-ar="أبوظبي · الإمارات">Abu Dhabi · UAE</p>
+    </footer>
+    <script>
+        (function () {
+            // Arabic text and links for addresses under /ar/ (lang and dir were already set in <head>)
+            if (document.documentElement.lang !== 'ar') return;
+            document.title = 'الصفحة غير موجودة | ASL Gulf';
+            document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = el.getAttribute('data-ar'); });
+            document.querySelectorAll('[data-ar-href]').forEach(function (el) { el.setAttribute('href', el.getAttribute('data-ar-href')); });
+            document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-ar-label')); });
+            var btn = document.getElementById('langBtn'), opts = document.querySelectorAll('.lang-opt');
+            btn.setAttribute('aria-label', 'اللغة: العربية');
+            btn.querySelector('.lang-label').textContent = 'العربية';
+            opts[0].removeAttribute('aria-current'); opts[1].setAttribute('aria-current', 'page');
+        })();
+
+        (function () {
+            // The language menu, as the navbar's: opens on click (↓/↑ also open it and move between the options; Home /
+            // End jump); Escape, an outside click or focus leaving it close it
+            var wrap = document.querySelector('.lang-menu'), btn = document.getElementById('langBtn');
+            var opts = [].slice.call(wrap.querySelectorAll('.lang-opt'));
+            function isOpen() { return wrap.classList.contains('is-open'); }
+            function open(focusOpt) {
+                wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true');
+                if (focusOpt) (wrap.querySelector('.lang-opt[aria-current="page"]') || opts[0]).focus();
+            }
+            function close(returnFocus) {
+                if (!isOpen()) return;
+                wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false');
+                if (returnFocus) btn.focus();
+            }
+            btn.addEventListener('click', function () { isOpen() ? close(false) : open(false); });
+            btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); } });
+            wrap.addEventListener('keydown', function (e) {
+                var i = opts.indexOf(document.activeElement);
+                if (e.key === 'Escape' && isOpen()) close(true);
+                else if (i >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus(); }
+                else if (i >= 0 && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); opts[e.key === 'Home' ? 0 : opts.length - 1].focus(); }
+            });
+            document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(false); });
+            wrap.addEventListener('focusout', function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false); });
+        })();
+    </script>
+</body>
+
+</html>
