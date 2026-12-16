@@ -2,6 +2,8 @@
 !images/
 # The self-hosted web fonts: Hanken Grotesk and the Arabic font (i18n/ar-fonts.html)
 !fonts/
+# The hosted documents (partner datasheets)
+!uploads/
 !index.html
 !404.html
 !ar/
