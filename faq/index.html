@@ -2810,7 +2810,7 @@
                         chips: [C.industries, C.solutions]
                     },
                     {
-                        k: /\b(brands?|partners?|manufacturers?|vendors?|makers?|ateis|eaton|ceag|cooper|awex|abb|schneider|interra|comelit|legrand|fermax|bosch|axis|hikvision|pelco|samsung|honeywell|sentrol|faac|norden|opterna|belden|toa|audemo|triax|televes|wisi|alcad)\b|علامات|العلامات|ماركات|الماركات|شركاء|الشركاء|الشريكة|مصنع|المصنعين|موردين/i,
+                        k: /\b(brands?|partners?|manufacturers?|vendors?|makers?|ateis|eaton|ceag|cooper|awex|abb|schneider|interra|comelit|legrand|fermax|bosch|axis|hikvision|pelco|samsung|honeywell|sentrol|faac|norden|opterna|belden|toa|audemo|triax|televes|wisi|alcad)\b|علامات|العلامات|ماركات|الماركات|شركاء|شركاؤ|الشركاء|الشريكة|مصنع|المصنعين|موردين/i,
                         t: L('We work with <b>31 partner brands</b>, including ASL, Eaton, CEAG, Cooper Safety, AWEX, Ateis, ABB, Schneider Electric, Legrand, Interra, Fermax, Bosch, Axis, Hikvision, Honeywell, Belden, TOA and Televes.'),
                         chips: [C.solutions, C.quote]
                     },
@@ -2840,12 +2840,12 @@
                         chips: [C.brands, C.quote]
                     },
                     {
-                        k: /\b(audio ?visual|audio-visual|av|home (theat(re|er)|cinema)|video conferenc(e|ing)|conferenc(e|ing)|boardrooms?|meeting rooms?|sound systems?|media|projectors?|displays?|tv|iptv|smatv|loudspeakers?|speakers?|amplifiers?)\b|سمعي|بصري|صوتيات|مؤتمرات|المسرح المنزلي|مسرح منزلي|سينما|قاعات الاجتماعات|قاعات اجتماعات|شاشات|تلفزيون|مكبرات/i,
+                        k: /\b(audio ?visual|audio-visual|av|home (theat(re|er)|cinema)|video conferenc(e|ing)|conferenc(e|ing)|boardrooms?|meeting rooms?|sound systems?|digital media|media players?|projectors?|displays?|tv|iptv|smatv|loudspeakers?|speakers?|amplifiers?)\b|سمعي|بصري|صوتيات|مؤتمرات|المسرح المنزلي|مسرح منزلي|سينما|قاعات الاجتماعات|قاعات اجتماعات|شاشات|تلفزيون|مكبرات/i,
                         t: L('Our audiovisual solutions:\n• <b>Control & digital media</b>\n• <b>Sound systems</b>, background music & PA\n• <b>Video conferencing</b>\n• <b>Home theatre</b>\n\nFor home theatres, boardrooms, classrooms and retail spaces. Partner brands include TOA, Audemo, Ateis and ASL.'),
                         chips: [C.brands, C.quote]
                     },
                     {
-                        k: /\b(elv|extra.low|low.voltage|public address|pa|background music|bgm|intercoms?|master clocks?|clocks?|ups|uninterruptible)\b|الجهد المنخفض|جهد منخفض|البث العام|النداء العام|موسيقى خلفية|الموسيقى الخلفية|إنتركم|انتركم|اتصال داخلي|ساعة|ساعات|طاقة غير منقطعة/i,
+                        k: /\b(elv|extra.low|low.voltage|public address|pa|background music|bgm|intercoms?|master clocks?|clock systems?|clocks|ups|uninterruptible)\b|الجهد المنخفض|جهد منخفض|البث العام|النداء العام|موسيقى خلفية|الموسيقى الخلفية|إنتركم|انتركم|اتصال داخلي|ساعة رئيسية|الساعة الرئيسية|ساعات رئيسية|الساعات الرئيسية|أنظمة الساعات|أنظمة ساعات|طاقة غير منقطعة/i,
                         t: L('Our ELV systems:\n• Public address & background music\n• Audio/video intercom\n• Master clock\n• Lighting control\n• UPS\n• Guest room management (GRMS)\n\nPartner brands include Ateis, Eaton, ASL and Ambient.'),
                         chips: [C.brands, C.quote]
                     },
@@ -2860,7 +2860,7 @@
                         chips: [C.solutions, C.quote]
                     },
                     {
-                        k: /\b(since|founded|established|how long|how old|history|when (did|was))\b|منذ|تأسس|تأسست|تأسيس|متى|تاريخ/i,
+                        k: /\b(since|founded|established|how long|how old|history|when (did|was))\b|منذ|تأسس|تأسست|تأسيس|متى بدأ|تاريخ/i,
                         t: L('ASL Gulf has operated <b>since 2015</b>, from its head office in Abu Dhabi.'),
                         chips: [C.solutions, C.contact]
                     },

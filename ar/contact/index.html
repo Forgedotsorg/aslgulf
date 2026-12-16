@@ -2806,7 +2806,7 @@
                         chips: [C.industries, C.solutions]
                     },
                     {
-                        k: /\b(brands?|partners?|manufacturers?|vendors?|makers?|ateis|eaton|ceag|cooper|awex|abb|schneider|interra|comelit|legrand|fermax|bosch|axis|hikvision|pelco|samsung|honeywell|sentrol|faac|norden|opterna|belden|toa|audemo|triax|televes|wisi|alcad)\b|علامات|العلامات|ماركات|الماركات|شركاء|الشركاء|الشريكة|مصنع|المصنعين|موردين/i,
+                        k: /\b(brands?|partners?|manufacturers?|vendors?|makers?|ateis|eaton|ceag|cooper|awex|abb|schneider|interra|comelit|legrand|fermax|bosch|axis|hikvision|pelco|samsung|honeywell|sentrol|faac|norden|opterna|belden|toa|audemo|triax|televes|wisi|alcad)\b|علامات|العلامات|ماركات|الماركات|شركاء|شركاؤ|الشركاء|الشريكة|مصنع|المصنعين|موردين/i,
                         t: L("نعمل مع <b>31 علامة تجارية شريكة<\/b>، منها ASL، Eaton، CEAG، Cooper Safety، AWEX، Ateis، ABB، Schneider Electric، Legrand، Interra، Fermax، Bosch، Axis، Hikvision، Honeywell، Belden، TOA وTeleves."),
                         chips: [C.solutions, C.quote]
                     },
@@ -2836,12 +2836,12 @@
                         chips: [C.brands, C.quote]
                     },
                     {
-                        k: /\b(audio ?visual|audio-visual|av|home (theat(re|er)|cinema)|video conferenc(e|ing)|conferenc(e|ing)|boardrooms?|meeting rooms?|sound systems?|media|projectors?|displays?|tv|iptv|smatv|loudspeakers?|speakers?|amplifiers?)\b|سمعي|بصري|صوتيات|مؤتمرات|المسرح المنزلي|مسرح منزلي|سينما|قاعات الاجتماعات|قاعات اجتماعات|شاشات|تلفزيون|مكبرات/i,
+                        k: /\b(audio ?visual|audio-visual|av|home (theat(re|er)|cinema)|video conferenc(e|ing)|conferenc(e|ing)|boardrooms?|meeting rooms?|sound systems?|digital media|media players?|projectors?|displays?|tv|iptv|smatv|loudspeakers?|speakers?|amplifiers?)\b|سمعي|بصري|صوتيات|مؤتمرات|المسرح المنزلي|مسرح منزلي|سينما|قاعات الاجتماعات|قاعات اجتماعات|شاشات|تلفزيون|مكبرات/i,
                         t: L("حلولنا السمعية والبصرية:\n• <b>التحكم والوسائط الرقمية<\/b>\n• <b>أنظمة الصوت<\/b> والموسيقى الخلفية وPA\n• <b>مؤتمرات الفيديو<\/b>\n• <b>المسرح المنزلي<\/b>\n\nللمسارح المنزلية وقاعات الاجتماعات والفصول الدراسية ومساحات البيع بالتجزئة. من علاماتنا التجارية الشريكة: TOA، Audemo، Ateis وASL."),
                         chips: [C.brands, C.quote]
                     },
                     {
-                        k: /\b(elv|extra.low|low.voltage|public address|pa|background music|bgm|intercoms?|master clocks?|clocks?|ups|uninterruptible)\b|الجهد المنخفض|جهد منخفض|البث العام|النداء العام|موسيقى خلفية|الموسيقى الخلفية|إنتركم|انتركم|اتصال داخلي|ساعة|ساعات|طاقة غير منقطعة/i,
+                        k: /\b(elv|extra.low|low.voltage|public address|pa|background music|bgm|intercoms?|master clocks?|clock systems?|clocks|ups|uninterruptible)\b|الجهد المنخفض|جهد منخفض|البث العام|النداء العام|موسيقى خلفية|الموسيقى الخلفية|إنتركم|انتركم|اتصال داخلي|ساعة رئيسية|الساعة الرئيسية|ساعات رئيسية|الساعات الرئيسية|أنظمة الساعات|أنظمة ساعات|طاقة غير منقطعة/i,
                         t: L("أنظمة ELV لدينا:\n• النداء العام والموسيقى الخلفية\n• الاتصال الداخلي الصوتي والمرئي\n• الساعة الرئيسية\n• التحكم في الإنارة\n• UPS\n• إدارة غرف الضيوف (GRMS)\n\nمن علاماتنا التجارية الشريكة: Ateis، Eaton، ASL وAmbient."),
                         chips: [C.brands, C.quote]
                     },
@@ -2856,7 +2856,7 @@
                         chips: [C.solutions, C.quote]
                     },
                     {
-                        k: /\b(since|founded|established|how long|how old|history|when (did|was))\b|منذ|تأسس|تأسست|تأسيس|متى|تاريخ/i,
+                        k: /\b(since|founded|established|how long|how old|history|when (did|was))\b|منذ|تأسس|تأسست|تأسيس|متى بدأ|تاريخ/i,
                         t: L("تعمل ⁦ASL Gulf⁩ <b>منذ 2015<\/b> من مكتبها الرئيسي في أبوظبي."),
                         chips: [C.solutions, C.contact]
                     },
