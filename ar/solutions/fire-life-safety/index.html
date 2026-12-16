@@ -813,29 +813,6 @@
 
         .fig-auto img { aspect-ratio: auto; } /* keeps the photo's own shape (its width/height attributes) */
 
-        /* ─── Steps: a numbered sequence along a dimension line (ticks at each step) ─── */
-        .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: step; }
-
-        .step {
-            position: relative;
-            display: grid;
-            align-content: start;
-            gap: var(--space-3);
-            padding-block: var(--space-6) var(--space-2);
-            padding-inline-end: var(--space-6);
-            border-top: 1px solid var(--color-line-2);
-        }
-
-        .step::before { content: counter(step, decimal-leading-zero); counter-increment: step; font-family: var(--font-accent); font-size: 1.5rem; font-weight: var(--fw-display); line-height: 1; letter-spacing: var(--ls-display); color: var(--color-brand); }
-
-        .step::after { content: ""; position: absolute; top: -5px; inset-inline-start: 0; width: 1px; height: 9px; background: var(--color-muted); }
-
-        .step .icon { width: 2rem; height: 2rem; margin-block: var(--space-2); color: var(--color-ink); }
-
-        .step h3 { font-size: var(--fs-card-title); line-height: 1.2; }
-
-        .step p { font-size: .9rem; color: var(--color-muted); }
-
         /* ─── Cells: a ruled grid of icon + title + line (industries, values); .cells-more = a closing link cell ─── */
         .cells,
         .wall {
@@ -1126,7 +1103,7 @@
 
         .split.in .w > span { animation: wordUp var(--dur-slow) var(--ease-out) calc(var(--wi, 0) * 55ms + var(--d, 0s)) backwards; }
 
-        @keyframes wordUp { from { transform: translateY(108%); } }
+        @keyframes wordUp { from { transform: translateY(var(--word-from, 108%)); } }
 
         /* ─── Reading progress ─── */
         .scroll-progress {
@@ -1896,8 +1873,6 @@
 
             .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-            .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-8); }
-
             .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
             .cells > .cells-more:nth-child(odd) { grid-column: 1 / -1; } /* alone on its row: it takes the whole row */
@@ -1926,13 +1901,6 @@
             .sys-items { grid-area: 3 / 2; }
 
             .pager { grid-template-columns: minmax(0, 1fr); }
-
-            /* steps run down the page: the dimension line turns vertical */
-            .steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-
-            .step { padding-block: 0 var(--space-8); padding-inline: var(--space-6) 0; border-top: 0; border-inline-start: 1px solid var(--color-line-2); }
-
-            .step::after { top: 0; inset-inline-start: -5px; width: 9px; height: 1px; }
 
             .search { flex: 1 1 100%; margin-inline-start: 0; }
 
@@ -2013,6 +1981,9 @@
         html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.32; }
 
         html[lang="ar"] .page-title { line-height: 1.22; }
+
+        /* Arabic dots hang lower and letters reach past their own width: more room in the word-by-word mask, so none are cut */
+        html[lang="ar"] .split .w { --word-from: 145%; padding: .15em .2em .35em; margin: -.15em -.2em -.35em; }
 
         [dir="rtl"] { --dir: -1; }
 
