@@ -559,6 +559,8 @@
 
         .link .icon-arrow { color: var(--color-brand); }
 
+        :is(.mega-intro, .card-body) > .link { justify-self: start; } /* in a grid: the hover line is as wide as the words and the arrow */
+
         /* ─── Chip: the one clickable tag (filters, chat suggestions). Pressed = crimson outline on the wash;
                .is-hot (the chat's "Request a quote") = filled crimson. ─── */
         .chip {
