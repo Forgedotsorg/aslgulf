@@ -168,7 +168,9 @@
             --color-brand-wash: #fdeeee;/* selected states: a pressed filter, the active tab */
             --color-band: #f7f5f4;      /* muted bands between sections: a wash of the logo's warm grey (top … */
             --color-band-2: #f1eeec;    /* … foot) */
-            --color-blush: #fae9e8;     /* the footer's foot: a soft blush of the logo red */
+            --color-night: #2a2928;     /* the footer, the site's one dark area: soft black at the start-side top … */
+            --color-night-2: #141413;   /* … through near black … */
+            --color-night-3: #080808;   /* … to black at the end-side foot */
             --color-on-brand: #ffffff;
             --grad-brand: linear-gradient(135deg, var(--color-brand-3), var(--color-brand) 55%, var(--color-brand-2));
 
@@ -1420,18 +1422,24 @@
 
         .cta-block dd { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-display); line-height: 1.1; color: var(--color-ink); }
 
-        /* The footer: pearl fading into a soft blush of the logo red, with the emblem as a large, faint watermark
-           cropped at the end-side foot */
+        /* The footer: a black gradient with a red glow at the end-side foot, behind the emblem (in its own colours, large,
+           cropped). The colour tokens are turned over here, so every child follows; the red is a step lighter to stay
+           readable on black */
         .site-footer {
             position: relative;
             isolation: isolate;
             overflow: hidden;
             padding-block: var(--space-16) calc(var(--space-8) + 56px); /* + room for the chat button, so it never covers the last line */
-            border-top: 1px solid var(--color-line);
+            --color-ink: #ffffff;
+            --color-text: #f3f1ef;
+            --color-muted: #b5b3b0;
+            --color-line-2: rgba(255, 255, 255, .16);
+            --color-brand: #ff5a4e;
             background:
-                radial-gradient(60% 70% at var(--glow-x, 88%) 100%, rgba(216, 27, 26, .07), transparent 70%),
-                linear-gradient(to bottom, var(--color-bg-2), var(--color-blush));
+                radial-gradient(52% 92% at var(--glow-x, 88%) 112%, rgba(199, 22, 31, .5), rgba(168, 18, 26, .16) 50%, transparent 76%),
+                linear-gradient(var(--night-angle, 150deg), var(--color-night), var(--color-night-2) 46%, var(--color-night-3));
             font-size: var(--fs-sm);
+            color: var(--color-text);
         }
 
         .site-footer::before {
@@ -1443,7 +1451,7 @@
             width: clamp(260px, 30vw, 480px);
             aspect-ratio: 1;
             background: url(../../images/icons/emblem.svg) 50% 50% / contain no-repeat;
-            opacity: .05;
+            opacity: .4;
             pointer-events: none;
         }
 
@@ -1904,7 +1912,7 @@
 
         [dir="rtl"] .page-hero::before { scale: -1 1; } /* the flame contours rise on the end side (left) */
 
-        [dir="rtl"] .site-footer { --glow-x: 12%; } /* the footer's red glow sits at the end side too */
+        [dir="rtl"] .site-footer { --glow-x: 12%; --night-angle: -150deg; } /* the footer's red glow sits at the end side too */
 
         [dir="rtl"] .scroll-progress { transform-origin: right; }
 
@@ -2198,7 +2206,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a class="footer-logo" href="../../">
-                        <img src="../../images/logo.svg" alt="ASL Gulf" width="132" height="34" loading="lazy" decoding="async">
+                        <img src="../../images/logo-on-dark.svg" alt="ASL Gulf" width="132" height="34" loading="lazy" decoding="async">
                     </a>
                     <p>Fire, life safety, security, ELV and audiovisual solutions from Abu Dhabi since 2015, with products from a global network of leading manufacturers.</p>
                     <div class="footer-socials">
